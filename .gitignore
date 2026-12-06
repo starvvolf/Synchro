@@ -1,0 +1,9 @@
+.browser-profile/
+__pycache__/
+tests/live/
+docs/_build.html
+# 작업 메모와 로컬 전용 도구(내 PC 경로·대화방 ID 포함)
+HANDOFF.md
+tools/
+archive/fate-cards/HANDOFF-*.md
+archive/fate-cards/tests/zeta-*.png

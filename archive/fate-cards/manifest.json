@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "운명의 카드 — zeta 플러그인",
+  "version": "0.3.0",
+  "description": "성좌가 내린 타로 카드를 뽑으세요. 정방향은 후원(버프), 역방향은 저주(너프). 효과는 몇 턴 동안 메시지에 실려 이야기에 반영됩니다.",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://zeta-ai.io/*",
+        "https://*.zeta-ai.io/*"
+      ],
+      "js": [
+        "src/zeta-outer.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://frame.pingpong.ai/*",
+        "http://localhost:8765/*",
+        "https://*.trycloudflare.com/*"
+      ],
+      "all_frames": true,
+      "js": [
+        "src/cards.js",
+        "src/engine.js",
+        "src/adapters/zeta.js",
+        "src/adapters/astel.js",
+        "src/art.js",
+        "src/panel.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "options.html"
+      ],
+      "matches": [
+        "https://frame.pingpong.ai/*",
+        "http://localhost:8765/*",
+        "https://*.trycloudflare.com/*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "싱크로 (Synchro) — zeta 플러그인",
+  "version": "0.4.0",
+  "description": "같은 질문, 같은 답일까. 캐릭터와 둘 중 하나를 동시에 고르고, 통했는지가 이야기에 반영됩니다.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.openai.com/*"],
+  "background": { "service_worker": "src/background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://zeta-ai.io/*", "https://*.zeta-ai.io/*"],
+      "js": ["src/zeta-outer.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://frame.pingpong.ai/*"],
+      "all_frames": true,
+      "js": [
+        "src/strings.js",
+        "src/questions.js",
+        "src/engine.js",
+        "src/adapters/zeta.js",
+        "src/veil.js",
+        "src/panel.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": { "page": "options.html", "open_in_tab": true }
+}

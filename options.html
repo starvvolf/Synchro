@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>싱크로</title>
+<style>
+  :root { --bg: #120f20; --box: #1b1630; --line: #3b3160; --text: #ece6d6; --muted: #a89fc4; --gold: #f1d58a; --red: #ff9e9e; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.6 system-ui, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font: 800 22px system-ui; letter-spacing: .08em; color: var(--gold); margin: 0 0 20px; }
+  section { border: 1px solid var(--line); border-radius: 14px; background: var(--box); margin: 0 0 14px; padding: 14px 16px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0; }
+  .row > span { flex: none; }
+  .head { font-weight: 700; }
+  .info { cursor: pointer; color: var(--muted); border: 1px solid var(--line); border-radius: 50%; width: 18px; height: 18px;
+          display: inline-flex; align-items: center; justify-content: center; font-size: 11px; margin-left: 6px; user-select: none; }
+  .more { display: none; color: var(--muted); font-size: 13px; margin: 6px 0 2px; }
+  .more.open { display: block; }
+  input[type=text], input[type=password], input[type=number], select { background: var(--bg); color: var(--text); border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px 8px; font: inherit; }
+  input[type=text], input[type=password] { flex: 1; min-width: 0; }
+  input[type=number] { width: 72px; text-align: right; }
+  .switch { width: 40px; height: 22px; appearance: none; background: var(--line); border-radius: 999px; position: relative; cursor: pointer; margin: 0; }
+  .switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--muted); transition: .15s; }
+  .switch:checked { background: var(--gold); }
+  .switch:checked::after { left: 21px; background: #1b1630; }
+  section.off .dep { opacity: .35; }
+  .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; align-items: center; }
+  button { background: var(--gold); color: #1b1630; border: 0; border-radius: 999px; padding: 8px 18px; font: 700 14px system-ui; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  #status { color: var(--gold); margin-left: 4px; }
+  #status.bad { color: var(--red); }
+</style>
+</head>
+<body>
+<main>
+  <h1>◎ <span data-t="optTitle"></span></h1>
+
+  <section id="llm">
+    <div class="row"><span class="head"><span data-t="optLLM"></span><span class="info" data-for="llmInfo">i</span></span>
+      <input type="checkbox" class="switch" name="LLM_ON"></div>
+    <p class="more" id="llmInfo" data-t="optLLMInfo"></p>
+    <div class="row dep"><span><span data-t="optKey"></span><span class="info" data-for="keyInfo">i</span></span>
+      <input type="password" name="apiKey" autocomplete="off" placeholder="sk-…"></div>
+    <p class="more" id="keyInfo" data-t="optKeyInfo"></p>
+    <div class="row dep"><span data-t="optModel"></span><input type="text" name="model"></div>
+    <div class="row dep"><span data-t="optJudgeModel"></span><select name="judge"></select></div>
+  </section>
+
+  <section>
+    <div class="row"><span data-t="optTurns"></span><input type="number" name="TURNS_PER_CHARGE" min="1" max="99"></div>
+  </section>
+
+  <div class="buttons">
+    <button id="save" data-t="optSave"></button>
+    <button id="test" class="ghost" data-t="optTest"></button>
+    <button id="reset" class="ghost" data-t="optReset"></button>
+    <span id="status"></span>
+  </div>
+</main>
+<script src="src/strings.js"></script>
+<script src="src/questions.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/llm.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운명의 카드 설정</title>
+<style>
+  :root { --bg: #120f20; --box: #1b1630; --line: #3b3160; --text: #ece6d6; --muted: #a89fc4; --gold: #f1d58a; --red: #ff9e9e; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.6 system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font: 700 22px "Noto Serif KR", "Batang", serif; color: var(--gold); margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 20px; }
+  fieldset { border: 1px solid var(--line); border-radius: 10px; background: var(--box); margin: 0 0 14px; padding: 12px 16px; }
+  legend { padding: 0 6px; font-weight: 700; }
+  legend label { cursor: pointer; }
+  .desc { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 0; }
+  input[type=number] { width: 80px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font: inherit; text-align: right; }
+  fieldset.off .row { opacity: .4; }
+  .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  button { background: var(--gold); color: #1b1630; border: 0; border-radius: 8px; padding: 8px 16px; font: 700 14px system-ui; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  #status { color: var(--gold); margin-left: 4px; align-self: center; }
+  #sim { margin-top: 14px; color: var(--muted); }
+  #sim b { color: var(--red); }
+</style>
+</head>
+<body>
+<main>
+  <h1>✦ 운명의 카드 설정</h1>
+  <p class="lead">덱의 버프·너프 장수와 저주(너프) 확률이 바뀌는 방식을 정합니다. 저장하면 열려 있는 채팅에도 바로 반영됩니다.<br>
+    저주 확률 = [덱 또는 고정 확률] + 연속 보정 + 타이밍 보정 → 하한~상한 사이로 자름</p>
+
+  <fieldset data-toggle="DECK_ON">
+    <legend><label><input type="checkbox" name="DECK_ON"> ① 덱 소진형</label></legend>
+    <p class="desc">후원(버프)·저주(너프) 카드를 정한 장수만큼 넣고, 뽑은 카드는 버립니다. 다 쓰면 다시 섞습니다. 남은 장수에 따라 확률이 바뀝니다.</p>
+    <div class="row"><span>후원(버프) 카드 수</span><input type="number" name="BUFF_COUNT" min="0" max="99"></div>
+    <div class="row"><span>저주(너프) 카드 수</span><input type="number" name="NERF_COUNT" min="0" max="99"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>덱을 끄면 쓰는 고정 확률</legend>
+    <div class="row"><span>저주 확률 (%)</span><input type="number" name="NERF_CHANCE" data-pct min="0" max="100"></div>
+  </fieldset>
+
+  <fieldset data-toggle="STREAK_ON">
+    <legend><label><input type="checkbox" name="STREAK_ON"> ② 연속 보정 (천장)</label></legend>
+    <p class="desc">같은 쪽이 연달아 나올 때마다 반대쪽이 나올 확률을 올립니다. 저주 2연속이면 다음 저주 확률이 2배만큼 내려갑니다.</p>
+    <div class="row"><span>연속 1회당 보정 (%p)</span><input type="number" name="STREAK_STEP" data-pct min="0" max="100"></div>
+  </fieldset>
+
+  <fieldset data-toggle="TIMING_ON">
+    <legend><label><input type="checkbox" name="TIMING_ON"> ③ 뽑는 타이밍 연동</label></legend>
+    <p class="desc">지난 뽑기 뒤 보낸 메시지 수로 판단합니다. 서두르면 저주가 늘고(욕심의 대가), 오래 참으면 줄어듭니다(인내의 보상).</p>
+    <div class="row"><span>이 턴 수 이하로 다시 뽑으면</span><input type="number" name="GREEDY_TURNS" min="0" max="99"></div>
+    <div class="row"><span>　저주 확률 + (%p)</span><input type="number" name="GREEDY_BONUS" data-pct min="0" max="100"></div>
+    <div class="row"><span>이 턴 수 이상 참았다 뽑으면</span><input type="number" name="PATIENT_TURNS" min="0" max="99"></div>
+    <div class="row"><span>　저주 확률 − (%p)</span><input type="number" name="PATIENT_BONUS" data-pct min="0" max="100"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>확률 범위</legend>
+    <div class="row"><span>저주 확률 하한 (%)</span><input type="number" name="NERF_MIN" data-pct min="0" max="100"></div>
+    <div class="row"><span>저주 확률 상한 (%)</span><input type="number" name="NERF_MAX" data-pct min="0" max="100"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>뽑기 횟수</legend>
+    <div class="row"><span>처음 가진 뽑기</span><input type="number" name="START_CHARGES" min="0" max="9"></div>
+    <div class="row"><span>메시지 몇 개마다 뽑기 +1</span><input type="number" name="TURNS_PER_CHARGE" min="1" max="99"></div>
+    <div class="row"><span>뽑기 최대치</span><input type="number" name="MAX_CHARGES" min="1" max="9"></div>
+    <div class="row"><span>동시에 걸 수 있는 카드 수</span><input type="number" name="MAX_ACTIVE" min="1" max="3"></div>
+  </fieldset>
+
+  <div class="buttons">
+    <button id="save">저장</button>
+    <button id="simulate" class="ghost">1000번 뽑아 보기</button>
+    <button id="reset" class="ghost">기본값으로</button>
+    <span id="status"></span>
+  </div>
+  <div id="sim"></div>
+</main>
+<script src="src/cards.js"></script>
+<script src="src/engine.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

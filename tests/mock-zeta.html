@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>제타 채팅 모의 화면 (테스트용)</title>
+<!--
+  제타 채팅 iframe의 구조만 흉내 낸 화면. 실제 제타가 아니다.
+  zeta-page/zeta_chat_structure.md에 적힌 선택자를 그대로 쓴다:
+  div[role=log], [data-key^="message-"](data-index), .bg-bubble-user, .chat, textarea[name=message], button[data-testid=chat-send-button]
+  메시지는 빈 줄 기준으로 문단(<p>)을 나눠 그린다. 상대의 답은 글자가 흘러나오듯 조금씩 붙는다.
+  답 내용은 테스트가 window.mockReply에 함수를 넣어 정한다.
+-->
+<style>
+  body { margin: 0; background: #0f0f10; color: #eee; font: 15px/1.55 system-ui, sans-serif; }
+  .col { max-width: 480px; margin: 0 auto; height: 100vh; display: flex; flex-direction: column; background: #161617; }
+  header { padding: 14px 16px; font-weight: 700; border-bottom: 1px solid #262628; }
+  [role=log] { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  [data-key] { display: flex; flex-direction: column; }
+  .name { color: #aaa; font-size: 12px; margin-bottom: 4px; }
+  .bubble { max-width: 84%; border-radius: 16px; padding: 10px 14px; background: #232325; align-self: flex-start; }
+  .bg-bubble-user { background: #5b4bd6; align-self: flex-end; }
+  .chat p { margin: 0 0 8px; } .chat p:last-child { margin-bottom: 0; }
+  .chat em { color: #b9b9c4; }
+  .chat p.narr { font-size: 13.5px; }
+  footer { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #262628; }
+  textarea { flex: 1; resize: none; height: 44px; border-radius: 22px; border: 0; background: #232325; color: #eee; padding: 11px 16px; font: inherit; }
+  button { width: 44px; border-radius: 50%; border: 0; background: #5b4bd6; color: #fff; font-size: 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="col">
+  <header>마법사와 사역마 (모의 화면)</header>
+  <div role="log" aria-label="Chat messages"></div>
+  <footer data-testid="composer-input-box">
+    <textarea name="message" aria-label="내용 입력하기" maxlength="5000"></textarea>
+    <button data-testid="chat-send-button" aria-label="Send">▶</button>
+  </footer>
+</div>
+<script>
+  const log = document.querySelector("[role=log]"), input = document.querySelector("textarea"), btn = document.querySelector("button");
+  let n = 0;
+  // 빈 줄로 문단을 나눈다. "@:"로 시작하는 문단은 내레이터 줄로 보고 기호를 떼어 기울임으로 그린다(실제 제타의 그리기 방식은 추정).
+  const paras = (text) => text.split(/\n\s*\n/).map((p) => {
+    const el = document.createElement("p");
+    const m = p.match(/^@:\s*\*?([\s\S]*?)\*?$/);
+    if (m) { el.className = "narr"; const em = document.createElement("em"); em.textContent = m[1]; el.append(em); }
+    else el.textContent = p;
+    return el;
+  });
+
+  // 실제 제타처럼, 방금 온 답은 키가 "local-reply-N"이다(지난 메시지는 "message-MESSAGE-…").
+  let replies = 0;
+  function add(user, text, name, live) {
+    const wrap = document.createElement("div");
+    wrap.dataset.key = live ? `local-reply-${++replies}` : `message-MESSAGE-${n}`;
+    wrap.dataset.index = n++;
+    if (name) { const nm = document.createElement("div"); nm.className = "name"; nm.textContent = name; wrap.append(nm); }
+    const bubble = document.createElement("div");
+    bubble.className = "bubble" + (user ? " bg-bubble-user" : "");
+    const chat = document.createElement("div");
+    chat.className = "chat";
+    chat.append(...paras(text));
+    bubble.append(chat); wrap.append(bubble); log.append(wrap);
+    log.scrollTop = log.scrollHeight;
+    return chat;
+  }
+
+  // 상대의 답: 25ms마다 세 글자씩 붙는다.
+  function stream(text, name = "피닉스") {
+    const chat = add(false, "", name, true);
+    let i = 0;
+    const timer = setInterval(() => {
+      i += 3;
+      chat.replaceChildren(...paras(text.slice(0, i)));
+      log.scrollTop = log.scrollHeight;
+      if (i >= text.length) clearInterval(timer);
+    }, 25);
+  }
+
+  window.mockReply = () => "피닉스가 부채질을 멈추고 고개를 든다.\n\n\"그래서, 다음은?\"";
+  function send() {
+    const text = input.value.trim();
+    if (!text) return;
+    add(true, text);
+    input.value = "";
+    setTimeout(() => stream(window.mockReply(text)), 300);
+  }
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } });
+  btn.addEventListener("click", send);
+
+  add(false, "강당 안의 공기가 팽팽하게 당겨졌다. 모든 시선이 한곳에 쏠린다.\n\n\"넌 강해? 솔직하게 대답해. 여기서 거짓말하면, 그 순간 계약은 없어.\"", "피닉스");
+  add(true, "솔직히 말하면 아직 약해. 그래도 도망은 안 쳐.");
+  add(false, "피닉스가 부채를 접으며 눈을 가늘게 뜬다.\n\n\"흥. 대답은 마음에 드네.\"", "피닉스");
+</script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>싱크로 — 결과물 설명서</title>
+<style>
+  @page { size: A4; margin: 13mm 15mm 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 10pt/1.55 "Noto Sans CJK KR", "Malgun Gothic", sans-serif; color: #1f1b2e; word-break: keep-all; }
+  h1 { font-size: 30pt; line-height: 1.1; margin: 0; letter-spacing: .04em; color: #2a2150; }
+  .tag { font-size: 13pt; color: #6a5a1e; margin: 6px 0 10px; }
+  .meta { color: #6b6780; font-size: 9pt; }
+  .meta b { color: #2a2150; }
+  h2 { font-size: 13pt; margin: 14px 0 6px; padding-top: 8px; border-top: 2px solid #2a2150; color: #2a2150; break-after: avoid; }
+  h2 small { font-size: 9pt; color: #8a86a0; font-weight: 400; margin-left: 8px; }
+  h3 { font-size: 10.8pt; margin: 10px 0 3px; color: #2a2150; break-after: avoid; }
+  p { margin: 0 0 7px; }
+  .lead { font-size: 11.5pt; line-height: 1.6; margin: 12px 0 12px; }
+  .lead b { background: linear-gradient(transparent 62%, #f6e3a1 62%); }
+
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 4px; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; height: 560px; object-fit: cover; object-position: top; display: block; border-radius: 8px; border: 1px solid #d9d6e6; }
+  .shots figcaption { font-size: 8.6pt; color: #6b6780; margin-top: 4px; text-align: center; }
+  .shots figcaption b { color: #2a2150; }
+  .fine { font-size: 8.4pt; color: #8a86a0; margin: 2px 0 0; }
+
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0 6px; }
+  .flow div { background: #f3f1fa; border-radius: 10px; padding: 8px 9px; font-size: 8.8pt; line-height: 1.45; position: relative; }
+  .flow b { display: block; font-size: 10pt; color: #2a2150; margin-bottom: 2px; }
+  .flow i { font-style: normal; display: inline-block; width: 17px; height: 17px; border-radius: 50%; background: #2a2150; color: #f6e3a1;
+            font-size: 8pt; text-align: center; line-height: 17px; margin-right: 5px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 8px; font-size: 9.2pt; line-height: 1.5; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid #e4e1ef; }
+  thead th { background: #2a2150; color: #fff; font-weight: 600; border: 0; }
+  thead th:first-child { border-radius: 6px 0 0 6px; } thead th:last-child { border-radius: 0 6px 6px 0; }
+  tbody th { width: 17%; color: #2a2150; font-weight: 600; white-space: nowrap; }
+  td.real { background: #fbf6e2; }
+  table.layers tbody th { width: 21%; white-space: normal; line-height: 1.4; }
+  table.layers small { font-weight: 400; color: #6b6780; font-size: 8.2pt; }
+  table.layers td { font-size: 8.9pt; }
+  table.layers th span { display: block; width: max-content; font-size: 7.6pt; line-height: 1.5; font-weight: 700; border-radius: 4px; padding: 0 6px; margin-bottom: 3px; color: #fff; }
+  tr { break-inside: avoid; }
+  .fx { background: #2a2150; } .ap { background: #5b6aa8; } .ch { background: #b8860b; } .sd { background: #7a5a8c; }
+
+  .prob { display: grid; grid-template-columns: 26px 1fr; gap: 0 8px; margin: 10px 0; break-inside: avoid; }
+  .prob .n { width: 24px; height: 24px; border-radius: 50%; background: #2a2150; color: #f6e3a1; font-weight: 700; text-align: center; line-height: 24px; font-size: 10pt; margin-top: 1px; }
+  .prob h3 { margin: 1px 0 3px; }
+  .prob p { margin: 0 0 4px; }
+  .k { color: #8a6d10; font-weight: 700; font-size: 8.8pt; letter-spacing: .04em; margin-right: 4px; }
+  .num { font-weight: 700; color: #2a2150; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0; }
+  .card { border: 1px solid #d9d6e6; border-radius: 10px; padding: 10px 12px; break-inside: avoid; }
+  .card h3 { margin-top: 0; }
+  .card ul { margin: 4px 0 0; padding-left: 16px; }
+  .card li { margin-bottom: 3px; }
+  .card.no { background: #fdf3f3; border-color: #ecc9c9; }
+  .card.no h3 { color: #8c2f2f; }
+  ol.time { margin: 6px 0; padding-left: 18px; }
+  ol.time li { margin-bottom: 5px; }
+  code { font: 8.8pt "DejaVu Sans Mono", Consolas, monospace; background: #f3f1fa; border-radius: 4px; padding: 0 4px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  ul.tight { margin: 0 0 6px; padding-left: 17px; } ul.tight li { margin-bottom: 3px; }
+  .prob { margin: 7px 0; }
+  h2.page { break-before: page; margin-top: 0; }
+  pre.ex { background: #1b1630; color: #e9e4f5; border-radius: 10px; padding: 10px 12px; font: 8.6pt/1.6 "Noto Sans CJK KR", sans-serif; white-space: pre-wrap; margin: 6px 0 4px; }
+  pre.ex i { color: #f1d58a; font-style: normal; } pre.ex u { color: #8d879c; text-decoration: none; }
+  table.calls tbody th { width: 15%; } table.calls td:nth-child(2) { width: 13%; } table.calls small { color: #6b6780; font-size: 8.3pt; }
+  .dia { display: grid; grid-template-columns: 1fr 22px 132px 22px 1fr; gap: 6px 4px; align-items: stretch; margin: 6px 0 4px; }
+  .dia .hd { font-size: 8.4pt; font-weight: 700; color: #8a86a0; text-align: center; letter-spacing: .06em; }
+  .dia .io { background: #f3f1fa; border-radius: 10px; padding: 5px 10px; font-size: 9.4pt; line-height: 1.4; font-weight: 600; color: #2a2150; display: flex; flex-direction: column; justify-content: center; }
+  .dia .io small { font-weight: 400; color: #6b6780; font-size: 8.3pt; margin-top: 2px; }
+  .dia .ar { display: flex; align-items: center; justify-content: center; color: #8a86a0; font-size: 13pt; }
+  .dia .llm { border-radius: 10px; padding: 5px 6px; text-align: center; font-size: 8.3pt; line-height: 1.4; display: flex; flex-direction: column; justify-content: center; }
+  .dia .llm b { font-size: 10pt; display: block; }
+  .dia .llm.oa, .lg.oa { background: #2a2150; color: #fff; }
+  .dia .llm.zt, .lg.zt { background: #f1d58a; color: #3a2e05; }
+  .lg { border-radius: 5px; padding: 0 6px; font-weight: 700; font-size: 9pt; }
+  .dia .mid { grid-column: 1 / -1; text-align: center; font-size: 9pt; font-weight: 700; color: #2a2150; border-top: 1px dashed #c9c5dd; border-bottom: 1px dashed #c9c5dd; padding: 4px 0; }
+  .dia .mid span { font-weight: 400; color: #6b6780; margin-left: 6px; }
+  .pp { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 8px 0 6px; align-items: start; }
+  .pp .pt { font-size: 9pt; font-weight: 700; color: #2a2150; margin-bottom: 5px; }
+  .blk { border: 1.5px solid #c9c5dd; border-radius: 9px; padding: 7px 9px 7px 46px; margin-bottom: 4px; font-size: 9.2pt; position: relative; min-height: 34px; }
+  .blk b { color: #2a2150; margin-right: 4px; }
+  .blk small, .outb small { display: block; color: #6b6780; font-size: 8.2pt; font-weight: 400; }
+  .blk .tag2 { position: absolute; left: 7px; top: 8px; font-size: 7.4pt; font-weight: 700; color: #fff; border-radius: 4px; padding: 0 5px; }
+  .blk.fx { background: #efedf8; } .blk.fx .tag2 { background: #2a2150; }
+  .blk.ap { background: #f5f6fb; } .blk.ap .tag2 { background: #5b6aa8; }
+  .blk.tn { background: #fff; } .blk.tn .tag2 { background: #b8860b; }
+  .blk.gh { background: #efedf8; border-style: dashed; padding-left: 9px; }
+  .pp > div:last-child .blk.tn { padding-left: 9px; }
+  .slot { display: inline-block; background: #f6e3a1; color: #3a2e05; border-radius: 5px; padding: 0 7px; font-weight: 700; font-size: 8.8pt; }
+  .blk .slot { display: block; width: max-content; max-width: 100%; margin-top: 3px; }
+  .pp .arrow { text-align: center; color: #8a86a0; font-size: 11pt; line-height: 1.1; }
+  .outb { background: #2a2150; color: #fff; border-radius: 9px; padding: 7px 10px; font-size: 9.2pt; font-weight: 700; text-align: center; }
+  .outb small { color: #cfc9ea; }
+  .srv { border: 1.5px dashed #b8860b; border-radius: 9px; padding: 6px 10px; font-size: 8.8pt; text-align: center; color: #3a2e05; }
+  .s3 { display: grid; grid-template-columns: 1.15fr 1.3fr 1fr; gap: 8px; margin: 6px 0; }
+  .s3 .c { border: 1.5px solid #d9d6e6; border-radius: 10px; padding: 8px 9px; }
+  .s3 .c.key { border-color: #b8860b; background: #fffaf0; }
+  .s3 .t { font-weight: 700; font-size: 9.6pt; color: #2a2150; margin-bottom: 7px; }
+  .s3 .t i { font-style: normal; display: inline-block; width: 17px; height: 17px; border-radius: 50%; background: #2a2150; color: #f6e3a1; font-size: 8pt; text-align: center; line-height: 17px; margin-right: 5px; }
+  .s3 .r { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 40px; }
+  .s3 .who { border-radius: 7px; padding: 5px 7px; font-size: 8.6pt; font-weight: 700; white-space: nowrap; }
+  .s3 .who.zt { background: #f1d58a; color: #3a2e05; } .s3 .who.me { background: #5b4bd6; color: #fff; }
+  .s3 .who.dim { opacity: .45; }
+  .s3 .vault { border: 1.5px solid #2a2150; border-radius: 7px; padding: 3px 8px; font-size: 8.8pt; font-weight: 700; color: #2a2150; text-align: center; white-space: nowrap; line-height: 1.3; }
+  .s3 .vault small { display: block; font-size: 7.2pt; font-weight: 400; color: #6b6780; }
+  .s3 .a { color: #8a86a0; font-size: 11pt; } .s3 .a.no { color: #c0392b; font-weight: 900; }
+  .s3 .f { font-size: 8.4pt; color: #6b6780; text-align: center; margin-top: 6px; } .s3 .f b { color: #8c2f2f; }
+  .pp.one { grid-template-columns: 1.25fr 26px 1fr; gap: 6px; align-items: center; }
+  .pp .mida { text-align: center; color: #8a86a0; font-size: 16pt; }
+  .outb { margin-bottom: 4px; }
+  .outb.hid { background: #fff; color: #2a2150; border: 1.5px dashed #2a2150; } .outb.hid small { color: #6b6780; }
+  .blk.tn .slot { display: inline-block; margin-right: 4px; }
+</style>
+</head>
+<body>
+
+<h1>싱크로 <span style="font-size:15pt;font-weight:500;color:#8a86a0">(Synchro)</span></h1>
+<div class="tag">같은 질문, 같은 답일까.</div>
+<div class="meta">zeta Product Engineer 인턴 사전과제 · 결과물 설명서 · <b>정건희</b> · 2026-12-06 · 저장소 <b>{{REPO_URL}}</b></div>
+
+<p class="lead">제타 채팅 중에 캐릭터와 <b>같은 양자택일 질문에 각자 답하고, 같은 쪽을 골랐는지 보는</b> 크롬 익스텐션입니다. 통했는지 어긋났는지는 다음 메시지에 실려 캐릭터의 반응으로 돌아옵니다.</p>
+
+<div class="shots">
+  <figure><img src="img/live-1-ask.png" style="object-position: bottom"><figcaption><b>질문</b> · 지금 장면에 맞춰 나온다</figcaption></figure>
+  <figure><img src="img/live-2-reveal.png"><figcaption><b>공개</b> · 인물의 답을 읽어 판정한다</figcaption></figure>
+  <figure><img src="img/live-4-after.png"><figcaption><b>그 뒤</b> · 결과가 이야기에 돌아온다</figcaption></figure>
+</div>
+<p class="fine">2026-12-06 실제 제타 대화방에서 찍은 화면(LLM 모드).</p>
+
+<h2>1. 기획</h2>
+<p>처음 아이디어는 타로 카드를 뽑으면 일정 턴 동안 버프 또는 너프가 붙는 기능이었습니다. 그런데 제타에 이미 있는 주사위나 돌발 이벤트와 겹치는 부분이 있어서 바꿨습니다.</p>
+<p>싱크로는 <b>캐릭터가 고른 답과 내가 고른 답이 같을 때</b>, 플레이어가 감정적으로는 희열을 느끼고 그 세계관 안에서는 이득을 받을 수도 있는 기능입니다. 서로의 감정이 동기화된다는 뜻에서 '싱크로'라고 지었습니다.</p>
+
+<h2 class="page">2. 어떻게 동작하나</h2>
+<p>한 판에 LLM이 네 번 움직입니다. <span class="lg oa">OpenAI</span>는 익스텐션이 직접 부르고, <span class="lg zt">제타</span>는 내 메시지에 실어 보냅니다.</p>
+<div class="dia">
+  <div class="hd">받는 것</div><div></div><div class="hd">LLM</div><div></div><div class="hd">내주는 것</div>
+
+  <div class="io">화면의 최근 대화<small>최대 12개 메시지</small></div><div class="ar">→</div>
+  <div class="llm oa"><b>① 질문 만들기</b>OpenAI · gpt-6-luna</div><div class="ar">→</div>
+  <div class="io">질문 한 줄 + 선택지 A·B<small>인물 이름도 함께</small></div>
+
+  <div class="mid">내가 A·B 중 하나를 고른다 <span>내 선택은 익스텐션 안에만 둔다</span></div>
+
+  <div class="io">내 메시지 + 내레이터 두 줄<small>"문득 ○○의 머릿속에 생각 하나가 스친다. 「A」 아니면 「B」."</small></div><div class="ar">→</div>
+  <div class="llm zt"><b>② 인물이 고름</b>제타 모델</div><div class="ar">→</div>
+  <div class="io">인물의 속마음 독백<small>자유롭게 쓴 글</small></div>
+
+  <div class="io">선택지 A·B + ②의 독백</div><div class="ar">→</div>
+  <div class="llm oa"><b>③ 판정</b>OpenAI · Decisions API</div><div class="ar">→</div>
+  <div class="io">"A를 골랐는가" 4%, "B를 골랐는가" 93%<small>높은 쪽이 인물의 선택</small></div>
+
+  <div class="mid">내 선택과 비교한다 <span>같으면 통했다, 다르면 어긋났다</span></div>
+
+  <div class="io">다음 내 메시지 + 내레이터 두 줄<small>양쪽의 선택, 일치 여부, "호감이 오른 것을 반영한다"</small></div><div class="ar">→</div>
+  <div class="llm zt"><b>④ 결과 반영</b>제타 모델</div><div class="ar">→</div>
+  <div class="io">결과에 대한 인물의 반응</div>
+</div>
+<p class="fine" style="font-size:9pt">API 키가 없으면 ①과 ③ 없이 돕니다. 질문은 미리 써 둔 20개에서 뽑고, 판정은 독백에서 선택지 문구를 찾아서 합니다.</p>
+
+<h3>크롬 익스텐션의 한계</h3>
+<p>프롬프트와 서버를 건드릴 수 없어서, 모든 지시를 내 메시지에 실어 보내고 인물의 선택은 글에서 해석해야 합니다.</p>
+
+<h3>실제 플러그인일 경우</h3>
+<p>내 선택은 프롬프트에 넣지 않고 서버가 따로 들고 있습니다. 그래서 캐릭터는 내가 뭘 골랐는지 모릅니다.</p>
+<div class="s3">
+  <div class="c key">
+    <div class="t"><i>1</i>내가 먼저 고른다</div>
+    <div class="r"><span class="who me">나</span><span class="a">→</span><span class="vault"><small>서버 보관</small>나: A</span><span class="a no">✕</span><span class="who zt dim">캐릭터 모델</span></div>
+    <div class="f"><b>프롬프트에 넣지 않는다.</b> 캐릭터는 모른다</div>
+  </div>
+  <div class="c">
+    <div class="t"><i>2</i>캐릭터가 속으로 고른다</div>
+    <div class="r"><span class="slot">싱크로 질문</span><span class="a">→</span><span class="who zt">캐릭터 모델</span><span class="a">→</span><span class="vault"><small>서버 보관</small>캐릭터: B</span></div>
+    <div class="f">추가 호출 없이, 평소 응답과 함께 낸다</div>
+  </div>
+  <div class="c">
+    <div class="t"><i>3</i>결과를 알려 준다</div>
+    <div class="r"><span class="vault"><small>서버가 비교</small>A ≠ B · 어긋났다</span><span class="a">→</span><span class="who zt">캐릭터 모델</span></div>
+    <div class="f">다음 턴 프롬프트에 결과 블록으로</div>
+  </div>
+</div>
+<p style="margin-top:8px">호출은 늘지 않습니다. 평소 응답을 만드는 프롬프트에 <span class="slot">노란 칸</span>만 채우고, 응답과 함께 선택 값을 받습니다.</p>
+<div class="pp one">
+  <div>
+    <div class="pt">프롬프트</div>
+    <div class="blk fx"><span class="tag2">고정</span><b>시스템</b><span class="slot">싱크로 규칙 한 문단</span></div>
+    <div class="blk fx"><span class="tag2">고정</span><b>작품</b> 세계관 · 인물</div>
+    <div class="blk ap"><span class="tag2">쌓임</span><b>대화 기록</b><small>싱크로는 아무것도 넣지 않는다</small></div>
+    <div class="blk tn"><span class="tag2">매 턴</span><b>이번 턴</b> 상태 · 내 입력<span class="slot">누른 턴: 싱크로 질문</span><span class="slot">다음 턴: 결과 블록</span></div>
+  </div>
+  <div class="mida">→</div>
+  <div>
+    <div class="pt">한 번의 응답</div>
+    <div class="outb">인물의 응답<small>화면에 보인다</small></div>
+    <div class="outb hid">선택 값: B<small>화면에 내보내지 않고 서버가 보관한다. 글을 해석할 필요가 없다</small></div>
+  </div>
+</div>
+
+
+<h2 class="page">3. 어려웠던 점과 해결</h2>
+<div class="prob"><div class="n">1</div><div>
+  <h3>인물의 선택은 자유로운 글 속에 있었다</h3>
+  <p>그 글을 해석해 줄 무언가가 필요했습니다. 인물은 두 선택지를 다 떠올린 뒤 "당연히 후자지"처럼 답했기 때문입니다. OpenAI Decisions API에 "이쪽을 골랐는가"를 물어 확률이 높은 쪽으로 판정했습니다.</p>
+</div></div>
+<div class="prob"><div class="n">2</div><div>
+  <h3>답이 왔는데도 "기다리는 중"에서 멈췄다</h3>
+  <p>콘솔에서 메시지 키를 뽑아 보니 방금 온 답만 이름이 달랐습니다(<code>local-reply-1</code>). 끝난 대화만 보고 선택자를 정해서 놓친 것이었고, 한 줄을 고쳤습니다.</p>
+</div></div>
+<div class="prob"><div class="n">3</div><div>
+  <h3>지시문이 내 말풍선에 그대로 보였다</h3>
+  <p>제타의 내레이터 표기(<code>@:</code>)로 두 줄로 나눴습니다. 이야기처럼 읽히는 줄은 그대로 두고, 규칙 줄만 작은 칩으로 가렸습니다.</p>
+</div></div>
+<div class="prob"><div class="n">4</div><div>
+  <h3>어떤 지시문이 가장 잘 먹히는지 알 수 없었다</h3>
+  <p>그래서 여러 방법을 시도해 보고, 인터넷에서 제타 사용자들의 이야기를 찾아봤습니다. 문장을 바꿔 가며 재 보니 "자연스럽게 반영할 것"은 12번 중 9번, OOC 표기에 "이번 응답에서 반드시"는 12번 중 12번 반영됐습니다(gpt-6-luna 기준, 제타 모델 아님). 사용자들이 공유하는 요령(내레이터로 입력, 대괄호, 대문자 OOC)도 그대로 따랐습니다.</p>
+</div></div>
+
+<h2>4. 한계</h2>
+<p>LLM의 출력이 사람이 보기에 매력적이고 맥락에 맞으려면, 여러 번 테스트하면서 깎아야 합니다. 이번에는 그 과정을 하지 못했습니다.</p>
+
+</body>
+</html>
